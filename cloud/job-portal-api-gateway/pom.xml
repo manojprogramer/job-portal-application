@@ -67,7 +67,7 @@
 				<version>3.5.2</version>
 				<configuration>
 					<to>
-						<image>manojprogramer/job-portal-api-gateway:lastest</image>
+						<image>manojprogramer/job-portal-api-gateway:latest</image>
 					</to>
 				</configuration>
 			</plugin>

@@ -74,7 +74,7 @@
 				<version>3.5.2</version>
 				<configuration>
 					<to>
-						<image>manojprogramer/job-portal-company-service:lastest</image>
+						<image>manojprogramer/job-portal-company-service:latest</image>
 					</to>
 				</configuration>
 			</plugin>
