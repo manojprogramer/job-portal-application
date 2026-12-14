@@ -111,7 +111,14 @@ public class RouteConfig {
                 .build();
 
     }
-
+    @Bean
+    public RouterFunction<ServerResponse> notificationServiceRequest(){
+        return GatewayRouterFunctions.route("notification-service-routes")
+                .route(RequestPredicates.path("/api/notifications/**"),HandlerFunctions.http())
+                .filter(LoadBalancerFilterFunctions.lb("job-portal-notification-service"))
+                .before(this::jwtAuthFilter)
+                .build();
+    }
 
 //    Jwt Filter
     private ServerRequest jwtAuthFilter(ServerRequest request){

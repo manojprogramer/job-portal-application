@@ -6,6 +6,7 @@ import com.manoj.job.job_portal_application_service.client.CompanyClient;
 import com.manoj.job.job_portal_application_service.client.JobClient;
 import com.manoj.job.job_portal_application_service.client.ResumeClient;
 import com.manoj.job.job_portal_application_service.client.UserClient;
+import com.manoj.job.job_portal_application_service.event.ApplicationEventPublisher;
 import com.manoj.job.job_portal_application_service.mapper.ApplicationMapper;
 import com.manoj.job.job_portal_application_service.model.Application;
 import com.manoj.job.job_portal_application_service.model.ApplicationNote;
@@ -42,6 +43,9 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Autowired
     private UserClient userClient;
+
+    @Autowired
+    private ApplicationEventPublisher applicationEventPublisher;
 
     @Override
     public ApplicationResponse createApplication(Long candidateId, CreateApplicationRequest request) throws Exception {
@@ -101,11 +105,14 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public ApplicationResponse updateStatus(Long applicationId, Long employerId, ApplicationStatus status) throws Exception {
         Application application = getApplicationEntity(applicationId);
+        ApplicationStatus oldStatus = application.getStatus();
         assertEmployer(application,employerId);
         if(application.getStatus() == ApplicationStatus.WITHDRAWN)
             throw new Exception("Candidate have already withdrawn");
         application.setStatus(status);
         Application savedApplication = applicationRepo.save(application);
+
+        applicationEventPublisher.publishStatusChange(application,oldStatus,status,"Your application status get Changed");
         return buildFullResponse(savedApplication);
     }
 
