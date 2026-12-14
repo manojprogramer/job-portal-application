@@ -205,7 +205,7 @@
                 <version>3.5.2</version>
                 <configuration>
                     <to>
-                        <image>manojprogramer/job-portal-user-service:lastest</image>
+                        <image>manojprogramer/job-portal-user-service:latest</image>
                     </to>
                 </configuration>
             </plugin>
