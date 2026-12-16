@@ -111,7 +111,7 @@ public class JobServiceImpl implements JobService {
     public List<JobResponse> getJobs(JobSearchRequest request) {
         List<Job> jobs = jobRepo.findAll(JobSpecification.build(request));
         return jobs.stream().map(this::convertToResponse)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     @Override
