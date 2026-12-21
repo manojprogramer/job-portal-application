@@ -18,7 +18,7 @@ public interface ApplicationService {
 
     List<ApplicationResponse> getApplicationsForJob(Long jobId);
 
-    List<ApplicationResponse> getApplicationsForCompany(Long userId, CompanyApplicationFilterRequest request);
+    List<ApplicationResponse> getApplicationsForCompany(Long userId,CompanyApplicationFilterRequest request);
 
     ApplicationResponse updateStatus(Long applicationId,
                                      Long employerId,

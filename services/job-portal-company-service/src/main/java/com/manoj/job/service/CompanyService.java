@@ -24,5 +24,6 @@ public interface CompanyService {
     CompanyResponse deActivateCompany(Long companyId) throws Exception;
     CompanyResponse activateCompany(Long companyId) throws Exception;
 
+    Company getCompanyByOwnerId(Long ownerId) throws Exception;
     Company getCompanyEntityById(Long companyId) throws Exception;
 }

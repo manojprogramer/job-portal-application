@@ -3,6 +3,7 @@ package com.manoj.job.repo;
 import com.manoj.job.domain.CompanyStatus;
 import com.manoj.job.domain.CompanyType;
 import com.manoj.job.domain.IndustryType;
+import com.manoj.job.dto.response.CompanyResponse;
 import com.manoj.job.model.Company;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -28,4 +29,6 @@ public interface CompanyRepo extends JpaRepository<Company,Long> {
             @Param("industryType")IndustryType industryType,
             @Param("status")CompanyStatus status
             );
+
+
 }

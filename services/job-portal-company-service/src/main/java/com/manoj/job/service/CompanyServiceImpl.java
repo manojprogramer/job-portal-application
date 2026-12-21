@@ -158,6 +158,11 @@ public class CompanyServiceImpl implements CompanyService{
     }
 
     @Override
+    public Company getCompanyByOwnerId(Long userId) throws Exception {
+        return companyRepo.findByOwnerId(userId).orElseThrow(()->new Exception("Company Not Found"));
+    }
+
+    @Override
     public Company getCompanyEntityById(Long companyId) throws Exception {
         return companyRepo.findById(companyId).orElseThrow(()-> new Exception("Company Not Found By Id"));
     }

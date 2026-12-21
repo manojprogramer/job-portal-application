@@ -74,4 +74,5 @@ public class Company {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+
 }

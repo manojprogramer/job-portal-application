@@ -4,6 +4,7 @@ import com.manoj.job.domain.CompanyStatus;
 import com.manoj.job.domain.CompanyType;
 import com.manoj.job.domain.IndustryType;
 import com.manoj.job.dto.response.ApiResponse;
+import com.manoj.job.model.Company;
 import com.manoj.job.payload.CompanyRequest;
 import com.manoj.job.dto.response.CompanyResponse;
 import com.manoj.job.service.CompanyService;
@@ -26,9 +27,13 @@ public class CompanyController {
             throws Exception {
         return ResponseEntity.status(HttpStatus.CREATED).body(companyService.createCompany(ownerId,companyRequest));
     }
-    @GetMapping("/{id}")
-    public ResponseEntity<CompanyResponse> getCompanyById(@PathVariable("id") Long id) throws Exception {
+    @GetMapping("/{companyId}")
+    public ResponseEntity<CompanyResponse> getCompanyById(@PathVariable("companyId") Long id) throws Exception {
         return ResponseEntity.status(HttpStatus.OK).body(companyService.getCompanyById(id));
+    }
+    @GetMapping("/owner/{ownerId}")
+    public ResponseEntity<Company> getCompanyByUserId(@PathVariable("ownerId") Long ownerId) throws Exception {
+        return ResponseEntity.ok(companyService.getCompanyByOwnerId(ownerId));
     }
     @GetMapping("/my")
     public ResponseEntity<CompanyResponse> getMyCompany(@RequestHeader("X-User-Id") Long ownerId) throws Exception {

@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 @FeignClient(name = "JOB-PORTAL-COMPANY-SERVICE")
 public interface CompanyClient {
+    @GetMapping("/api/company/owner/{ownerId}")
+    CompanyResponse getCompanyByOwnerId(@PathVariable("ownerId") Long id);
     @GetMapping("/api/company/{id}")
     CompanyResponse getCompanyById(@PathVariable("id") Long id);
     @GetMapping("/api/company/my")

@@ -88,7 +88,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Override
     public List<ApplicationResponse> getApplicationsForCompany(Long userId, CompanyApplicationFilterRequest filter) {
 
-        Long companyId = companyClient.getCompanyById(userId).getId();
+        Long companyId = companyClient.getCompanyByOwnerId(userId).getId();
         Sort sort = buildSort(filter.getSortBy());
         return applicationRepo.findAll(ApplicationSpecification.forCompanyWithFilters(
                 companyId,
